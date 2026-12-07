@@ -1,62 +1,24 @@
 [package]
 name = "yoga-win-core"
 version = "1.0.0"
-edition = "2021"
-description = "ek-yoga300 Windows Core Library — usbipd, Bond Manager, Control Plane, FFI Windows"
+edition = "2024"
+description = "ek-yoga300 Windows Core Library — usbipd, Bond Manager, Control Plane"
 authors = ["FmDijut"]
 repository = "https://github.com/FmDijut/ek-windowsYogaapp"
 license = "MIT"
 
-[package.metadata]
-role = "Windows Native Core Library (.dll)"
-features = "usbipd:bond:control:diag:ffi"
-
 [lib]
-crate-type = "cdylib"  # produce .dll su Windows
-# bench: anche staticlib per embedding in altri binari
-# crate-type = ["cdylib", "staticlib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Seriale
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-
-# Async — tokio su Windows con handle efficienti
-tokio = { version = "1", features = ["full"] }
-
-# Rete
-quinn = "0.12"           # QUIC multi-path
-mdns = "0.10"            # Service discovery mDNS
-prost = "0.2"            # ARP scanning
-
-# Logging
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
-# FFI Windows
-# winapi = "0.3"         # Decommentare quando si compila su Windows nativo
-
-[target.'cfg(windows)'.dependencies]
-winapi = "0.3"
-windows-service = "0.4"          # Service control (install, run, stop)
-
 [features]
 default = ["full"]
-full = ["usbipd", "bond", "control", "diag"]
+full = ["usbipd", "bond", "control"]
 usbipd = []
 bond = []
 control = []
-diag = []
-
-[[tool.metadata]]
-name = "yoga-win-core.dll"
-description = "Libreria Windows native per controllare periferiche Yoga300 via usbipd"
-exported_symbols = [
-    "yoga_core_init",
-    "yoga_core_usbipd_attach",
-    "yoga_core_usbipd_detach",
-    "yoga_core_usbipd_list",
-    "yoga_core_bond_scan",
-    "yoga_core_bond_status",
-    "yoga_core_control_taz",
-]
