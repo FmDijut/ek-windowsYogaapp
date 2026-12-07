@@ -1,0 +1,47 @@
+[package]
+name = "yoga-win-companion"
+version = "1.0.0"
+edition = "2021"
+description = "ek-yoga300 Windows Companion App — Bond Manager, Control Plane, Dashboard"
+authors = ["FmDijut"]
+repository = "https://github.com/FmDijut/ek-windowsYogaapp"
+license = "MIT"
+
+[package.metadata]
+role = "Windows Companion Executable (.exe)"
+features = "frontend:taz:orchestrator"
+
+[[bin]]
+name = "yoga-win-companion"
+path = "src/main.rs"
+
+[dependencies]
+# Core library (locale)
+yoga-win-core = { path = "../yoga-win-core" }
+
+# Seriale
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async
+tokio = { version = "1", features = ["full"] }
+
+# HTTP + WebSocket server (frontend)
+actix-web = "4"
+actix-ws = "4"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-actix = "0.3"
+
+# CLI
+clap = "4"                 # Argparse
+
+[target.'cfg(windows)'.dependencies]
+winapi = "0.3"             # Windows API
+windows-service = "0.4"    # Service wrapper
+
+[features]
+default = ["frontend"]
+frontend = []

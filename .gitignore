@@ -1,0 +1,25 @@
+# Rust
+target/
+*.exe
+*.dll
+*.lib
+*.exp
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+**/build/
+**/dist/
+
+# Logs
+*.log
+logs/

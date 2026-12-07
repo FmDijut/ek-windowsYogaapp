@@ -1,0 +1,19 @@
+# ek-windowsYogaapp v1 — Cargo Workspace
+# Windows Companion App per Yoga300 — Bond Manager, Control Plane, usbipd
+
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/yoga-win-core",
+    "crates/yoga-win-companion",
+]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+codegen-units = 4
